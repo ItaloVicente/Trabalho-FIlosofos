@@ -60,7 +60,7 @@ public:
                 for (auto* g : escolhidas) g->mtx.lock();
             } else {
                 // Solução 2: Pede permissão ao árbitro
-                arbitro->pegar_garrafas(escolhidas);
+                arbitro->pegar_garrafas(id, escolhidas);
             }
 
             auto end_s = std::chrono::steady_clock::now();
@@ -75,7 +75,7 @@ public:
             if (solucao_atual == HIERARQUIA) {
                 for (auto* g : escolhidas) g->mtx.unlock();
             } else {
-                arbitro->soltar_garrafas(escolhidas);
+                arbitro->soltar_garrafas(id, escolhidas);
             }
         }
     }
